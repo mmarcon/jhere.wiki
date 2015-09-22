@@ -176,8 +176,3 @@ map.nomarkers();
 
 
 - `Object`   the instance of jHERE for chainability
-
-
-
-
-*Documentation generated with [doxdox](https://github.com/neogeek/doxdox).*
