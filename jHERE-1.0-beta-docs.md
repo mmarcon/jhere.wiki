@@ -102,7 +102,7 @@ map.zoom(3, false)
 
 
 
-## JH.type() 
+## JH.type(type, layer) 
 
 
 
@@ -111,8 +111,8 @@ map.zoom(3, false)
 
 ### Parameters
 
-- **** `string`   
-- **** `string`   
+- **type** `string`   
+- **layer** `string`   
 
 
 
