@@ -22,7 +22,14 @@ Creates an instance of jHERE. The "new" is not required.
 ### Examples
 
 ```javascript
-var map = jHERE(document.querySelector('#map'), {zoom: 14, center: {lat: 52.5, lng: 13.3}});
+//Create an app at https://developer.here.com/myapps
+//to get your app_id and app_code
+var map = jHERE(document.querySelector('#map'), {
+                                                    app_id: 'your_app_id',
+                                                    app_code: 'your_app_code'
+                                                    zoom: 14,
+                                                    center: {lat: 52.5, lng: 13.3
+                                                }});
 ```
 
 
@@ -104,17 +111,70 @@ map.zoom(3, false)
 
 ## JH.type(type, layer) 
 
-
+Sets the type for the map. Determines what type of map
+tiles are used.
 
 
 
 
 ### Parameters
 
-- **type** `string`   
-- **layer** `string`   
+- **type** `string`   the map type (normal, satellite, terrain)
+- **layer** `string`   (map, traffic, transit, xbase, base, labels)
 
 
+
+
+### Examples
+
+```javascript
+//Sets the map type to terrain
+//uses the default map layer (roads, labels, etc.)
+map.type('terrain')
+
+//Sets the map type to normal map
+//uses a very basic layer with no roads an no labels
+map.type('normal', 'xbase')
+```
+
+
+### Returns
+
+
+- `Object`   the instance of jHERE for chainability
+
+
+
+
+## JH.on(event, callback) 
+
+Attaches event listeners to the map.
+
+
+
+
+### Parameters
+
+- **event** `String`   the event name. Supported events are: mousedown, touchstart, pointerdown, mouseup, touchend, pointerup,
+mousemove, touchmove, pointermove, mouseenter, touchenter, pointerenter,
+mouseleave, touchleave, pointerleave, touchcancel, pointercancel,
+dragstart. dragend, drag, tap (covers click and tap), dbltab (covers also dblclick),
+longpress
+- **callback** `Function`   invoked when a map event is triggered. The callback is passed the event object extended with a `geo` property that contains latitude and longitude of the pointer
+triggering the event.
+
+
+
+
+### Examples
+
+```javascript
+
+//Logs latitude and longitude of a tap event
+map.on('tap', function(e){
+    console.log(e.geo);
+});
+```
 
 
 ### Returns
@@ -176,3 +236,6 @@ map.nomarkers();
 
 
 - `Object`   the instance of jHERE for chainability
+
+
+
