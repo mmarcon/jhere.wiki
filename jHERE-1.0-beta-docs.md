@@ -258,7 +258,7 @@ Adds an info bubble to the map at the given coordinates
 ### Examples
 
 ```javascript
-var optons = {
+var options = {
     content: 'foo',
     onclose: function(){
         //Called when the info bubble is closed
@@ -269,7 +269,7 @@ var optons = {
     //open at any given time
     only: true
 }
-map.bubble({lat: 52.5, lng: 13.3}, optons);
+map.bubble({lat: 52.5, lng: 13.3}, options);
 ```
 
 
