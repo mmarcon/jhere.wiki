@@ -239,3 +239,100 @@ map.nomarkers();
 
 
 
+
+## JH.bubble(coord, options) 
+
+Adds an info bubble to the map at the given coordinates
+
+
+
+
+### Parameters
+
+- **coord** `Object`   the coordinates where the marker will be added
+- **options** `Object`   options for the info bubble
+
+
+
+
+### Examples
+
+```javascript
+var optons = {
+    content: 'foo',
+    onclose: function(){
+        //Called when the info bubble is closed
+    },
+    //Specifies that the current info bubble
+    //is the only one present on the map.
+    //Useful when only one info bubble should be
+    //open at any given time
+    only: true
+}
+map.bubble({lat: 52.5, lng: 13.3}, optons);
+```
+
+
+### Returns
+
+
+- `Object`   the instance of jHERE for chainability
+
+
+
+
+## JH.nobubbles() 
+
+Removes all the info bubbles from the map
+
+
+
+
+
+
+### Examples
+
+```javascript
+map.nobubbles();
+```
+
+
+### Returns
+
+
+- `Object`   the instance of jHERE for chainability
+
+
+
+
+## JH.originalMap(closure) 
+
+Returns a reference to the original map object
+
+
+
+
+### Parameters
+
+- **closure** `Function`   a callback function to which the original map                    and the H namespace is passed
+
+
+
+
+### Examples
+
+```javascript
+map.originalMap(function(map, H){
+    //map is the instance of the H.Map object that represents the map
+    //H is the main namespace of the HERE Maps API
+});
+```
+
+
+### Returns
+
+
+- `Object`   the instance of jHERE for chainability
+
+
+
