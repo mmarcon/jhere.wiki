@@ -29,7 +29,7 @@ var map = jHERE(document.querySelector('#map'), {
                                                     app_code: 'your_app_code'
                                                     zoom: 14,
                                                     center: {lat: 52.5, lng: 13.3,
-                                                    enable: ['zoombar', 'scalebar', 'settings']
+                                                    enable: ['zoombar', 'scalebar', 'settings', 'behavior']
                                                 }});
 ```
 
